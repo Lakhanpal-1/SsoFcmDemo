@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SSO + FCM Demo</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="http://localhost:8081/js/keycloak.js"></script>
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Keycloak SSO + Firebase Cloud Messaging</p>
+        <h1>SSO + FCM Demo</h1>
+      </div>
+      <div class="auth-actions">
+        <span id="authState" class="status">Checking session</span>
+        <button id="loginButton" type="button">Sign in</button>
+        <button id="logoutButton" type="button" class="secondary" disabled>Sign out</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel summary">
+        <div>
+          <span class="label">Signed-in user</span>
+          <strong id="userName">Not signed in</strong>
+        </div>
+        <div>
+          <span class="label">Access token</span>
+          <strong id="tokenState">Not available</strong>
+        </div>
+        <div>
+          <span class="label">API base</span>
+          <strong>http://localhost:5215</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step">1</span>
+              <h2>Profile</h2>
+            </div>
+            <button id="profileButton" type="button" disabled>Load profile</button>
+          </div>
+          <p class="hint">Calls <code>GET /api/profile/me</code> using the Keycloak token.</p>
+          <pre id="profileOutput">Sign in, then load the profile.</pre>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="step">2</span>
+              <h2>Device Token</h2>
+            </div>
+            <button id="registerDeviceButton" type="button" disabled>Register</button>
+          </div>
+          <label for="deviceToken">Device token</label>
+          <input id="deviceToken" value="demo-device-token-123">
+          <label for="platform">Platform</label>
+          <select id="platform">
+            <option value="android">Android</option>
+            <option value="ios">iOS</option>
+            <option value="web">Web</option>
+          </select>
+          <pre id="deviceOutput">Register a device token before sending a notification.</pre>
+        </article>
+
+        <article class="panel wide">
+          <div class="panel-heading">
+            <div>
+              <span class="step">3</span>
+              <h2>Notification</h2>
+            </div>
+            <button id="sendNotificationButton" type="button" disabled>Send</button>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label for="title">Title</label>
+              <input id="title" value="Hello from SSO + FCM">
+            </div>
+            <div>
+              <label for="body">Body</label>
+              <input id="body" value="This notification was triggered from the frontend demo.">
+            </div>
+          </div>
+          <p class="hint">Without Firebase service-account JSON, the backend returns demo message IDs.</p>
+          <pre id="notificationOutput">Send after registering a device token.</pre>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/SsoFcmDemo.API/SsoFcmDemo.API.csproj" />
+    <Project Path="src/backend/SsoFcmDemo.Application/SsoFcmDemo.Application.csproj" />
+    <Project Path="src/backend/SsoFcmDemo.Contracts/SsoFcmDemo.Contracts.csproj" />
+    <Project Path="src/backend/SsoFcmDemo.Domain/SsoFcmDemo.Domain.csproj" />
+    <Project Path="src/backend/SsoFcmDemo.Infrastructure/SsoFcmDemo.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+@SsoFcmDemo.API_HostAddress = http://localhost:5215
+
+GET {{SsoFcmDemo.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

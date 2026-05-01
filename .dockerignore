@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/.vs/
+artifacts/
+.git/
+.github/
+src/frontend/node_modules/
+src/backend/SsoFcmDemo.API/firebase-service-account*.json
+firebase-service-account*.json
